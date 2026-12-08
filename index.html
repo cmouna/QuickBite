@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>QuickBite | Smart Cafe</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <nav class="navbar">
+            <h1>QuickBite</h1>
+
+            <ul>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#combos">Combos</a></li>
+                <li><a href="#order">Order Now</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- Banner -->
+        <section class="banner">
+            <div>
+                <h2>Fresh Food, Fast Service!</h2>
+                <p>Delicious food and coffee at your fingertips.</p>
+                <a href="#menu" class="btn">Explore Menu</a>
+            </div>
+
+            <img
+                src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=700"
+                alt="Fresh coffee served in a cafe">
+        </section>
+
+        <!-- Menu -->
+        <section id="menu">
+            <h2>Our Menu</h2>
+
+            <div class="filters">
+                <button class="filter-btn" data-category="All">All</button>
+                <button class="filter-btn" data-category="Coffee">Coffee</button>
+                <button class="filter-btn" data-category="Snacks">Snacks</button>
+                <button class="filter-btn" data-category="Meals">Meals</button>
+            </div>
+
+            <p id="loading">Loading menu...</p>
+
+            <p id="error-message" class="error"></p>
+
+            <div id="menu-container" class="menu-grid"></div>
+        </section>
+
+        <!-- Combo Table -->
+        <section id="combos">
+            <h2>Combo Offers</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Combo</th>
+                        <th>Items</th>
+                        <th>Price</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>Classic Combo</td>
+                        <td>Cappuccino + Fries</td>
+                        <td>₹250</td>
+                    </tr>
+
+                    <tr>
+                        <td>Meal Combo</td>
+                        <td>Paneer Wrap + Coffee</td>
+                        <td>₹350</td>
+                    </tr>
+
+                    <tr>
+                        <td>Snack Combo</td>
+                        <td>Nachos + Cold Brew</td>
+                        <td>₹270</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Order Form -->
+        <section id="order">
+            <h2>Place Your Order</h2>
+
+            <form id="order-form">
+
+                <label for="customer-name">Customer Name</label>
+                <input
+                    type="text"
+                    id="customer-name"
+                    placeholder="Enter your name">
+
+                <small id="name-error" class="error"></small>
+
+                <label for="item-select">Select Food Item</label>
+                <select id="item-select">
+                    <option value="">Select an item</option>
+                </select>
+
+                <label for="quantity">Quantity</label>
+                <input
+                    type="number"
+                    id="quantity"
+                    min="1"
+                    value="1">
+
+                <small id="quantity-error" class="error"></small>
+
+                <h3>Estimated Bill: ₹<span id="total">0</span></h3>
+
+                <button type="submit" class="btn">
+                    Place Order
+                </button>
+
+            </form>
+
+            <p id="success-message"></p>
+
+        </section>
+
+        <!-- Recent Orders -->
+        <section id="recent-orders">
+            <h2>Recent Orders</h2>
+
+            <div id="orders-container"></div>
+
+            <button id="clear-orders" class="clear-btn">
+                Clear Orders
+            </button>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 QuickBite Cafe. All Rights Reserved.</p>
+        <p>Fresh Food | Quality Service | Happy Customers</p>
+    </footer>
+
+</body>
+</html>
