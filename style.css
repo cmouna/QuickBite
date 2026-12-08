@@ -287,3 +287,12 @@ footer {
         font-size: 13px;
     }
 }
+/* Additional responsive improvement */
+
+.menu-card {
+    transition: transform 0.2s ease;
+}
+
+.menu-card:hover {
+    transform: translateY(-4px);
+}
