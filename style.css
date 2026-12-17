@@ -1,3 +1,62 @@
+/* THEME VARIABLES */
+
+:root {
+    --bg-color: #fffaf3;
+    --text-color: #30251f;
+    --header-color: #38251d;
+    --banner-color: #f3dfc8;
+    --card-color: #ffffff;
+    --section-color: #fffaf3;
+    --primary-color: #a65327;
+    --primary-hover: #783719;
+    --border-color: #dddddd;
+    --table-header: #38251d;
+    --error-color: var(--error-color);
+--success-color: 	var(--success-color);
+--clear-btn-color: var(--clear-btn-color);
+--toast-color: var(--toast-color);
+--toast-text: #ffffff;
+}
+
+/* LIGHT THEME */
+
+:root {
+    --bg-color: #fffaf3;
+    --text-color: #30251f;
+    --header-color: #38251d;
+    --banner-color: #f3dfc8;
+    --card-color: #ffffff;
+    --section-color: #fffaf3;
+    --primary-color: #a65327;
+    --primary-hover: #783719;
+    --border-color: #dddddd;
+    --table-header: #38251d;
+}
+
+/* DARK THEME */
+
+body.dark-mode {
+    --bg-color: #121212;
+    --text-color: #ffffff;
+    --header-color: #080808;
+    --banner-color: #252525;
+    --card-color: #292929;
+    --section-color: #181818;
+    --primary-color: #c47b4b;
+    --primary-hover: #a65327;
+    --border-color: #444444;
+    --table-header: #080808;
+}
+
+/* APPLY THEME */
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+/* GLOBAL */
+
 * {
     box-sizing: border-box;
     margin: 0;
@@ -10,16 +69,17 @@ html {
 
 body {
     font-family: Arial, sans-serif;
-    background: #fffaf3;
-    color: #30251f;
+    background-color: var(--bg-color);
+    color: var(--text-color);
     line-height: 1.6;
+    transition: background-color 0.3s ease;
 }
 
-/* Navbar */
+/* NAVBAR */
 
 header {
-    background: #38251d;
-    color: white;
+    background-color: var(--header-color);
+    color: var(--toast-text);
     padding: 18px 8%;
 }
 
@@ -36,11 +96,20 @@ header {
 }
 
 .navbar a {
-    color: white;
+    color: var(--toast-text);
     text-decoration: none;
 }
 
-/* Banner */
+.theme-toggle {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    background-color: var(--primary-color);
+    color: white;
+}
+
+/* BANNER */
 
 .banner {
     display: flex;
@@ -48,7 +117,7 @@ header {
     justify-content: space-between;
     gap: 30px;
     padding: 60px 8%;
-    background: #f3dfc8;
+    background-color: var(--banner-color);
 }
 
 .banner h2 {
@@ -61,10 +130,11 @@ header {
     border-radius: 15px;
 }
 
-/* Common Sections */
+/* SECTIONS */
 
 section {
     padding: 50px 8%;
+    background-color: var(--section-color);
 }
 
 section h2 {
@@ -72,11 +142,11 @@ section h2 {
     margin-bottom: 25px;
 }
 
-/* Buttons */
+/* BUTTONS */
 
 .btn {
     display: inline-block;
-    background: #a65327;
+    background-color: var(--primary-color);
     color: white;
     border: none;
     padding: 12px 22px;
@@ -87,10 +157,10 @@ section h2 {
 }
 
 .btn:hover {
-    background: #783719;
+    background-color: var(--primary-hover);
 }
 
-/* Filters */
+/* FILTERS */
 
 .filters {
     display: flex;
@@ -102,19 +172,19 @@ section h2 {
 
 .filter-btn {
     padding: 10px 20px;
-    border: 1px solid #a65327;
-    background: white;
-    color: #783719;
+    border: 1px solid var(--primary-color);
+    background-color: var(--card-color);
+    color: var(--text-color);
     border-radius: 20px;
     cursor: pointer;
 }
 
 .filter-btn.active {
-    background: #a65327;
+    background-color: var(--primary-color);
     color: white;
 }
 
-/* Menu Grid */
+/* MENU */
 
 .menu-grid {
     display: grid;
@@ -123,11 +193,13 @@ section h2 {
 }
 
 .menu-card {
-    background: white;
+    background-color: var(--card-color);
+    color: var(--text-color);
     padding: 25px;
     border-radius: 12px;
-    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+    box-shadow: 0 3px 12px rgba(0,0,0,0.12);
     text-align: center;
+    transition: background-color 0.3s ease;
 }
 
 .menu-card h3 {
@@ -139,36 +211,38 @@ section h2 {
 }
 
 .price {
-    color: #a65327;
+    color: var(--primary-color);
     font-weight: bold;
     font-size: 20px;
 }
 
-/* Table */
+/* TABLE */
 
 table {
     width: 100%;
     border-collapse: collapse;
-    background: white;
+    background-color: var(--card-color);
+    color: var(--text-color);
 }
 
 th, td {
     padding: 15px;
-    border: 1px solid #ddd;
+    border: 1px solid var(--border-color);
     text-align: center;
 }
 
 th {
-    background: #38251d;
+    background-color: var(--table-header);
     color: white;
 }
 
-/* Form */
+/* FORM */
 
 form {
     max-width: 500px;
     margin: auto;
-    background: white;
+    background-color: var(--card-color);
+    color: var(--text-color);
     padding: 25px;
     border-radius: 12px;
 }
@@ -183,28 +257,30 @@ input, select {
     width: 100%;
     padding: 12px;
     margin-top: 7px;
-    border: 1px solid #ccc;
+    border: 1px solid var(--border-color);
     border-radius: 6px;
+    background-color: var(--bg-color);
+    color: var(--text-color);
 }
 
 form .btn {
     width: 100%;
 }
 
-/* Messages */
+/* MESSAGES */
 
 .error {
-    color: red;
+    color: var(--error-color);
     font-size: 13px;
 }
 
 #success-message {
     text-align: center;
-    color: green;
+    color: 	var(--success-color);
     margin-top: 15px;
 }
 
-/* Orders */
+/* ORDERS */
 
 #orders-container {
     max-width: 600px;
@@ -212,37 +288,37 @@ form .btn {
 }
 
 .order-card {
-    background: white;
+    background-color: var(--card-color);
+    color: var(--text-color);
     padding: 15px;
     margin-bottom: 12px;
     border-radius: 8px;
-    border-left: 4px solid #a65327;
+    border-left: 4px solid var(--primary-color);
 }
 
 .clear-btn {
     display: block;
     margin: 20px auto;
     padding: 12px 20px;
-    background: #b52b2b;
+    background: var(--clear-btn-color);
     color: white;
     border: none;
     border-radius: 6px;
     cursor: pointer;
 }
 
-/* Footer */
+/* FOOTER */
 
 footer {
-    background: #38251d;
+    background-color: var(--header-color);
     color: white;
     text-align: center;
     padding: 25px;
 }
 
-/* Tablet */
+/* RESPONSIVE */
 
 @media (max-width: 768px) {
-
     .menu-grid {
         grid-template-columns: repeat(2, 1fr);
     }
@@ -257,10 +333,7 @@ footer {
     }
 }
 
-/* Mobile */
-
 @media (max-width: 480px) {
-
     .menu-grid {
         grid-template-columns: 1fr;
     }
@@ -287,12 +360,105 @@ footer {
         font-size: 13px;
     }
 }
-/* Additional responsive improvement */
+/* ORDER NOTIFICATION */
 
-.menu-card {
-    transition: transform 0.2s ease;
+.toast {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background-color: var(--toast-color);
+    color: white;
+    padding: 16px 25px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: bold;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease;
+    z-index: 1000;
 }
 
-.menu-card:hover {
-    transform: translateY(-4px);
+.toast.show {
+    opacity: 1;
+    visibility: visible;
+}
+.search-sort-container {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin: 25px auto;
+    flex-wrap: wrap;
+}
+
+.search-sort-container input,
+.search-sort-container select {
+    padding: 12px 15px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background-color: var(--card-color);
+    color: var(--text-color);
+    font-size: 15px;
+    outline: none;
+}
+
+.search-sort-container input {
+    width: 280px;
+}
+
+.search-sort-container select {
+    cursor: pointer;
+}
+
+.search-sort-container input:focus,
+.search-sort-container select:focus {
+    border-color: var(--primary-color);
+}
+/* CONFIRMATION MODAL */
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background-color: var(--card-color);
+    color: var(--text-color);
+    padding: 30px;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 400px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+}
+
+.close-modal {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    border: none;
+    background: none;
+    color: var(--text-color);
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.modal-content h2 {
+    color: var(--success-color);
+    margin-bottom: 15px;
+}
+
+.modal-content p {
+    margin-bottom: 20px;
+    line-height: 1.6;
 }
