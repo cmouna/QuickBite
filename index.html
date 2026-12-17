@@ -9,7 +9,7 @@
 
     <link rel="stylesheet" href="style.css">
 
-    <script src="script.js" defer></script>
+    <script type="module" src="js/main.js" defer></script>
 </head>
 
 <body>
@@ -18,6 +18,10 @@
     <header>
         <nav class="navbar">
             <h1>QuickBite</h1>
+
+<button id="theme-toggle" class="theme-toggle">
+    🌙 Dark Mode
+</button>
 
             <ul>
                 <li><a href="#menu">Menu</a></li>
@@ -56,6 +60,21 @@
             <p id="loading">Loading menu...</p>
 
             <p id="error-message" class="error"></p>
+            <div class="search-sort-container">
+
+    <input
+        type="text"
+        id="search-input"
+        placeholder="Search food items..."
+    >
+
+    <select id="sort-select">
+        <option value="default">Sort by Price</option>
+        <option value="low-high">Price: Low to High</option>
+        <option value="high-low">Price: High to Low</option>
+    </select>
+
+</div>
 
             <div id="menu-container" class="menu-grid"></div>
         </section>
@@ -153,6 +172,31 @@
         <p>© 2026 QuickBite Cafe. All Rights Reserved.</p>
         <p>Fresh Food | Quality Service | Happy Customers</p>
     </footer>
+    <!-- Order Notification -->
+     <!-- ORDER CONFIRMATION MODAL -->
+
+<div id="confirmation-modal" class="modal">
+
+    <div class="modal-content">
+
+        <button id="close-modal" class="close-modal">&times;</button>
+
+        <h2>Order Confirmed!</h2>
+
+        <p id="modal-message">
+            Your order has been received successfully.
+        </p>
+
+        <button id="modal-ok" class="btn">
+            OK
+        </button>
+
+    </div>
+
+</div>
+<div id="toast" class="toast">
+    ✓ Order placed successfully!
+</div>
 
 </body>
 </html>
