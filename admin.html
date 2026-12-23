@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>QuickBite Admin Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>QuickBite Admin Dashboard</h1>
+
+        <button id="admin-logout" class="btn">
+            Logout
+        </button>
+    </header>
+
+    <main>
+
+        <section>
+            <h2>Manage Food Catalog</h2>
+
+            <input
+                type="search"
+                id="admin-search"
+                placeholder="Search food items..."
+            >
+
+            <select id="status-filter">
+                <option value="all">All Items</option>
+                <option value="available">Available</option>
+                <option value="unavailable">Unavailable</option>
+                <option value="archived">Archived</option>
+            </select>
+
+            <button id="export-csv" class="btn">
+                Export CSV
+            </button>
+
+            <p id="admin-message" role="status"></p>
+
+            <div id="admin-loading">
+                Loading catalog...
+            </div>
+
+            <div id="admin-items"></div>
+
+            <div id="pagination">
+                <button id="previous-page" class="btn">
+                    Previous
+                </button>
+
+                <span id="page-info">Page 1</span>
+
+                <button id="next-page" class="btn">
+                    Next
+                </button>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script type="module" src="js/admin.js"></script>
+
+</body>
+
+</html>
