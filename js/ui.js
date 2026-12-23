@@ -79,9 +79,14 @@ export function displayOrders(orders) {
 
     const ordersContainer = document.getElementById("orders-container");
 
-    ordersContainer.textContent = "";
+    if (!ordersContainer) {
+        console.error("orders-container element not found!");
+        return;
+    }
 
-    if (orders.length === 0) {
+    ordersContainer.replaceChildren();
+
+    if (!orders || orders.length === 0) {
         ordersContainer.textContent = "No recent orders.";
         return;
     }
@@ -92,8 +97,35 @@ export function displayOrders(orders) {
 
         const listItem = document.createElement("li");
 
-        listItem.textContent =
-            `${order.name} ordered ${order.quantity} x ${order.item} = ₹${order.total} (${order.date})`;
+        const customer = document.createElement("h3");
+        customer.textContent = `Customer: ${order.name}`;
+
+        listItem.appendChild(customer);
+
+        if (Array.isArray(order.items)) {
+
+            order.items.forEach(item => {
+
+                const details = document.createElement("p");
+
+                details.textContent =
+                    `${item.quantity} x ${item.name} - ₹${(
+                        item.price * item.quantity
+                    ).toFixed(2)}`;
+
+                listItem.appendChild(details);
+
+            });
+
+        }
+
+        const total = document.createElement("p");
+        total.textContent = `Total: ₹${Number(order.total).toFixed(2)}`;
+
+        const date = document.createElement("p");
+        date.textContent = `Date: ${order.date}`;
+
+        listItem.append(total, date);
 
         orderList.appendChild(listItem);
 

@@ -118,55 +118,72 @@
         </section>
 
         <!-- Order Form -->
-        <section id="order">
-            <h2>Place Your Order</h2>
+        <!-- Multi-Item Shopping Cart -->
+<section id="order">
+    <h2>Place Your Order</h2>
 
-            <form id="order-form">
+    <form id="order-form">
 
-                <label for="customer-name">Customer Name</label>
-                <input
-                    type="text"
-                    id="customer-name"
-                    placeholder="Enter your name">
+        <label for="customer-name">Customer Name</label>
+        <input
+            type="text"
+            id="customer-name"
+            placeholder="Enter your name"
+            required
+        >
 
-                <small id="name-error" class="error"></small>
+        <small id="name-error" class="error"></small>
 
-                <label for="item-select">Select Food Item</label>
-                <select id="item-select">
-                    <option value="">Select an item</option>
-                </select>
+        <label for="item-select">Select Food Item</label>
+        <select id="item-select" required>
+            <option value="">Select an item</option>
+        </select>
 
-                <label for="quantity">Quantity</label>
-                <input
-                    type="number"
-                    id="quantity"
-                    min="1"
-                    value="1">
+        <label for="quantity">Quantity</label>
+        <input
+            type="number"
+            id="quantity"
+            min="1"
+            value="1"
+            required
+        >
 
-                <small id="quantity-error" class="error"></small>
+        <small id="quantity-error" class="error"></small>
 
-                <h3>Estimated Bill: ₹<span id="total">0</span></h3>
+        <button type="button" id="add-to-cart" class="btn">
+            Add to Cart
+        </button>
 
-                <button type="submit" class="btn">
-                    Place Order
-                </button>
+        <h3>Your Shopping Cart</h3>
 
-            </form>
+        <div id="cart-container">
+            <p>Your cart is empty.</p>
+        </div>
 
-            <p id="success-message"></p>
+        <h3>Estimated Bill: ₹<span id="total">0.00</span></h3>
 
-        </section>
+        <button type="submit" id="place-order-button" class="btn">
+            Place Order
+        </button>
 
-        <!-- Recent Orders -->
-        <section id="recent-orders">
-            <h2>Recent Orders</h2>
+    </form>
 
-            <div id="orders-container"></div>
+    <p id="success-message" role="status"></p>
+</section>
+<!-- RECENT ORDERS -->
+<section id="recent-orders">
 
-            <button id="clear-orders" class="clear-btn">
-                Clear Orders
-            </button>
-        </section>
+    <h2>Recent Orders</h2>
+
+    <div id="orders-container">
+        <p>Loading recent orders...</p>
+    </div>
+
+    <button type="button" id="clear-orders" class="btn">
+        Clear Orders
+    </button>
+
+</section>
 
     </main>
 
