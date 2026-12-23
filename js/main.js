@@ -593,19 +593,25 @@ async function loadRecentOrders() {
     }
 
     const orders = data.map(order => ({
+
+        id: order.id,
+
         name: order.customer_name,
+
         items: order.order_items.map(item => ({
             name: item.item_name,
             price: Number(item.unit_price),
             quantity: item.quantity
         })),
+
         total: Number(order.total_amount),
+
         date: new Date(order.created_at).toLocaleString()
+
     }));
 
     displayOrders(orders);
 }
-
 
 // INITIALIZE APPLICATION
 

@@ -127,6 +127,21 @@ export function displayOrders(orders) {
 
         listItem.append(total, date);
 
+        if (order.id) {
+
+            const receiptButton = document.createElement("button");
+
+            receiptButton.textContent = "View Receipt";
+
+            receiptButton.addEventListener("click", () => {
+                window.location.href =
+                    `receipt.html?id=${encodeURIComponent(order.id)}`;
+            });
+
+            listItem.appendChild(receiptButton);
+
+        }
+
         orderList.appendChild(listItem);
 
     });

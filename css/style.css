@@ -462,3 +462,34 @@ footer {
     margin-bottom: 20px;
     line-height: 1.6;
 }
+
+/* RECEIPT PRINT STYLING */
+
+@media print {
+
+    body {
+        background: white !important;
+        color: black !important;
+    }
+
+    button,
+    a {
+        display: none !important;
+    }
+
+    main {
+        width: 100%;
+        margin: 0;
+        padding: 20px;
+    }
+
+    section {
+        box-shadow: none !important;
+        border: none !important;
+    }
+
+    h1, h2, h3, p {
+        color: black !important;
+    }
+
+}
