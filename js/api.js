@@ -1,21 +1,25 @@
 // API Module
 
+import { supabase } from "./supabaseClient.js";
+
 export async function fetchMenu() {
 
-    const response = await fetch("./menu.json");
+    const { data, error } = await supabase
+        .from("items")
+        .select("id, name, category, price, is_available, is_archived")
+        .eq("is_archived", false)
+        .eq("is_available", true);
 
-    if (!response.ok) {
+    if (error) {
+        console.error("Supabase menu error:", error.message);
         throw new Error("Unable to load menu.");
     }
 
-    const menuItems = await response.json();
-
-    if (!Array.isArray(menuItems)) {
+    if (!Array.isArray(data)) {
         throw new Error("Invalid menu data.");
     }
 
-    return menuItems.filter(item =>
-        item.available === true &&
+    return data.filter(item =>
         typeof item.name === "string" &&
         typeof item.price === "number" &&
         Number.isFinite(item.price) &&

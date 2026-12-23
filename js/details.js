@@ -1,7 +1,7 @@
 // Food Details Module
 
 import { fetchMenu } from "./api.js";
-
+import { requireAuth } from "./authGuard.js";
 const detailsContainer = document.getElementById("details-container");
 
 async function loadFoodDetails() {
@@ -12,7 +12,7 @@ async function loadFoodDetails() {
 
         const params = new URLSearchParams(window.location.search);
 
-        const foodId = Number(params.get("id"));
+        const foodId = params.get("id");
 
         // Fetch menu items
 
@@ -21,8 +21,8 @@ async function loadFoodDetails() {
         // Find selected food item
 
         const selectedItem = menuItems.find(item =>
-            item.id === foodId
-        );
+    String(item.id) === foodId
+);
 
         // Check invalid ID
 
@@ -34,25 +34,38 @@ async function loadFoodDetails() {
 
         }
 
-        // Display food details
+      // Display food details
 
-        detailsContainer.innerHTML = `
-            <article class="menu-card">
-                <h2>${selectedItem.name}</h2>
+const card = document.createElement("article");
+card.className = "menu-card";
 
-                <p><strong>Category:</strong> ${selectedItem.category}</p>
+const heading = document.createElement("h2");
+heading.textContent = selectedItem.name;
 
-                <p><strong>Price:</strong> ₹${selectedItem.price}</p>
+const category = document.createElement("p");
+category.textContent = `Category: ${selectedItem.category}`;
 
-                <p><strong>Availability:</strong>
-                    ${selectedItem.available ? "Available" : "Not Available"}
-                </p>
+const price = document.createElement("p");
+price.textContent = `Price: ₹${selectedItem.price}`;
 
-                <a href="index.html" class="btn">
-                    Back to Menu
-                </a>
-            </article>
-        `;
+const status = document.createElement("p");
+status.textContent = selectedItem.is_available
+    ? "Available"
+    : "Not Available";
+
+const backLink = document.createElement("a");
+backLink.href = "index.html";
+backLink.className = "btn";
+backLink.textContent = "Back to Menu";
+
+card.appendChild(heading);
+card.appendChild(category);
+card.appendChild(price);
+card.appendChild(status);
+card.appendChild(backLink);
+
+detailsContainer.textContent = "";
+detailsContainer.appendChild(card);
 
     }
 
@@ -67,4 +80,16 @@ async function loadFoodDetails() {
 
 }
 
-loadFoodDetails();
+async function initializeDetailsPage() {
+
+    const user = await requireAuth();
+
+    if (!user) {
+        return;
+    }
+
+    loadFoodDetails();
+
+}
+
+initializeDetailsPage();

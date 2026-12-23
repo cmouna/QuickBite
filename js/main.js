@@ -1,7 +1,7 @@
 // Main Application Module
-
+import { supabase } from "./supabaseClient.js";
 import { fetchMenu } from "./api.js";
-
+import { requireAuth } from "./authGuard.js";
 import {
     calcTotal,
     getSavedOrders,
@@ -23,7 +23,7 @@ let searchTimer;
 
 
 // HTML ELEMENTS
-
+const logoutButton = document.getElementById("logout-button");
 const menuContainer = document.getElementById("menu-container");
 const loading = document.getElementById("loading");
 const errorMessage = document.getElementById("error-message");
@@ -102,22 +102,37 @@ function updateMenu() {
 let toastTimer;
 
 function showToast() {
-    // CONFIRMATION MODAL
+
+    toast.classList.add("show");
+
+    clearTimeout(toastTimer);
+
+    toastTimer = setTimeout(() => {
+        toast.classList.remove("show");
+    }, 3000);
+
+}
+
+
+// CONFIRMATION MODAL
 
 function showConfirmationModal(customerName, itemName, total) {
 
-    modalMessage.innerHTML = `
-        Thank you, ${customerName}!<br>
-        Your order for ${itemName} has been received.<br>
-        Total Amount: ₹${total}
-    `;
+    modalMessage.textContent =
+        `Thank you, ${customerName}! Your order for ${itemName} has been received. Total Amount: ₹${total}`;
 
     confirmationModal.style.display = "flex";
+
 }
 
+
 function hideConfirmationModal() {
+
     confirmationModal.style.display = "none";
+
 }
+
+
 // CLOSE MODAL USING BUTTONS
 
 closeModal.addEventListener("click", hideConfirmationModal);
@@ -145,18 +160,6 @@ document.addEventListener("keydown", event => {
     }
 
 });
-
-    toast.classList.add("show");
-
-    clearTimeout(toastTimer);
-
-    toastTimer = setTimeout(() => {
-
-        toast.classList.remove("show");
-
-    }, 3000);
-
-}
 
 
 // LOAD MENU
@@ -257,9 +260,9 @@ menuContainer.addEventListener("click", event => {
 
 function calculateBill() {
 
-    const selectedItem = menuItems.find(item =>
-        item.id === Number(itemSelect.value)
-    );
+   const selectedItem = menuItems.find(item =>
+    String(item.id) === itemSelect.value
+);
 
     const quantity = Number(quantityInput.value);
 
@@ -461,12 +464,34 @@ themeToggle.addEventListener("click", () => {
 
 // INITIALIZE APPLICATION
 
-loadMenu();
+async function initializeApp() {
 
-displayOrders(getSavedOrders());
+    const user = await requireAuth();
 
-if (filterButtons.length > 0) {
+    if (!user) {
+        return;
+    }
+    logoutButton.addEventListener("click", async () => {
 
-    filterButtons[0].classList.add("active");
+    const { error } = await supabase.auth.signOut();
+
+    if (error) {
+        console.error("Logout failed:", error.message);
+        return;
+    }
+
+    window.location.replace("login.html");
+
+});
+
+    loadMenu();
+
+    displayOrders(getSavedOrders());
+
+    if (filterButtons.length > 0) {
+        filterButtons[0].classList.add("active");
+    }
 
 }
+
+initializeApp();
