@@ -4,35 +4,47 @@ export function displayMenu(menuItems) {
 
     const menuContainer = document.getElementById("menu-container");
 
-    menuContainer.innerHTML = "";
-
-    const cards = menuItems.map(({ id, name, category, price }) => `
-
-        <article class="menu-card">
-
-            <h3>${name}</h3>
-
-            <p>${category}</p>
-
-            <p class="price">₹${price}</p>
-
-            <button class="btn" data-id="${id}">
-                Order Now
-            </button>
-
-            <a href="details.html?id=${id}" class="btn">
-                View Details
-            </a>
-
-        </article>
-
-    `);
-
-    menuContainer.innerHTML = cards.join("");
+    menuContainer.textContent = "";
 
     if (menuItems.length === 0) {
         menuContainer.textContent = "No items available.";
+        return;
     }
+
+    menuItems.forEach(({ id, name, category, price }) => {
+
+        const card = document.createElement("article");
+        card.className = "menu-card";
+
+        const heading = document.createElement("h3");
+        heading.textContent = name;
+
+        const categoryText = document.createElement("p");
+        categoryText.textContent = category;
+
+        const priceText = document.createElement("p");
+        priceText.className = "price";
+        priceText.textContent = `₹${price}`;
+
+        const orderButton = document.createElement("button");
+        orderButton.className = "btn";
+        orderButton.textContent = "Order Now";
+        orderButton.dataset.id = id;
+
+        const detailsLink = document.createElement("a");
+        detailsLink.className = "btn";
+        detailsLink.textContent = "View Details";
+        detailsLink.href = `details.html?id=${encodeURIComponent(id)}`;
+
+        card.appendChild(heading);
+        card.appendChild(categoryText);
+        card.appendChild(priceText);
+        card.appendChild(orderButton);
+        card.appendChild(detailsLink);
+
+        menuContainer.appendChild(card);
+
+    });
 
 }
 
@@ -41,14 +53,19 @@ export function populateSelect(menuItems) {
 
     const itemSelect = document.getElementById("item-select");
 
-    itemSelect.innerHTML = '<option value="">Select an item</option>';
+    itemSelect.textContent = "";
+
+    const defaultOption = document.createElement("option");
+    defaultOption.value = "";
+    defaultOption.textContent = "Select an item";
+
+    itemSelect.appendChild(defaultOption);
 
     menuItems.forEach(({ id, name, price }) => {
 
         const option = document.createElement("option");
 
         option.value = id;
-
         option.textContent = `${name} - ₹${price}`;
 
         itemSelect.appendChild(option);
@@ -62,7 +79,7 @@ export function displayOrders(orders) {
 
     const ordersContainer = document.getElementById("orders-container");
 
-    ordersContainer.innerHTML = "";
+    ordersContainer.textContent = "";
 
     if (orders.length === 0) {
         ordersContainer.textContent = "No recent orders.";
