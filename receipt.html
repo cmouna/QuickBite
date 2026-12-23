@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>QuickBite Receipt</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main>
+        <section>
+            <h1>QuickBite</h1>
+            <h2>Order Receipt</h2>
+
+            <p id="receipt-date"></p>
+            <p id="receipt-order-id"></p>
+
+            <h3>Customer Details</h3>
+            <p id="receipt-customer"></p>
+
+            <h3>Ordered Items</h3>
+            <div id="receipt-items"></div>
+
+            <h2 id="receipt-total"></h2>
+
+            <button onclick="window.print()">Print Receipt</button>
+
+            <a href="index.html">Back to Menu</a>
+        </section>
+    </main>
+
+    <script type="module" src="js/receipt.js"></script>
+
+</body>
+
+</html>
